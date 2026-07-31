@@ -1,0 +1,8 @@
+{
+  "name": "antronaut-customer-portal",
+  "deploy": {
+    "type": "nextjs",
+    "buildCommand": "npm run build",
+    "installCommand": "npm install"
+  }
+}

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: development
+      # Add other environment variables here, e.g., database connection strings
+    volumes:
+      - .:/app
+      - /app/node_modules # Prevent host node_modules from overwriting container node_modules
+  # Example for a database service (e.g., PostgreSQL)
+  # db:
+  #   image: postgres:14
+  #   ports:
+  #     - '5432:5432'
+  #   environment:
+  #     POSTGRES_DB: customerportal
+  #     POSTGRES_USER: user
+  #     POSTGRES_PASSWORD: password
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+# volumes:
+#   postgres_data: {}

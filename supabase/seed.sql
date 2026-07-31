@@ -1,0 +1,2 @@
+-- Seed data is intentionally omitted: every row is owner-scoped and
+-- must be created by an authenticated user.
