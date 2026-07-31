@@ -1,0 +1,13 @@
+{
+  "name": "antronaut-customer-portal",
+  "deploy": {
+    "buildCommand": "npm run build",
+    "startCommand": "npm start"
+  },
+  "environmentVariables": {
+    "NODE_ENV": "production"
+    // Add other environment variables here as needed
+    // e.g., "DATABASE_URL": "$(RAILWAY_DATABASE_URL)"
+  },
+  "addons": []
+}

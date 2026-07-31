@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  antronaut-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      # Add any necessary environment variables here
+      # e.g., DATABASE_URL, JWT_SECRET
+      NODE_ENV: development # For local development, use production for CI/CD
+    volumes:
+      - .:/app # Mount local code for development hot-reloading (remove for production)
+      - /app/node_modules # Avoid overwriting node_modules with host's potentially different versions
+    # depends_on: # Uncomment and add if you have other services like a database
+    #   - db
+
+  # db: # Example for a database service
+  #   image: postgres:14
+  #   volumes: [ "./postgres_data:/var/lib/postgresql/data" ]
+  #   environment:
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: customer_portal_db
